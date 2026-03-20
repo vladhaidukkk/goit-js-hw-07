@@ -24,3 +24,15 @@ const images = [
     alt: 'Zebras on Zebra',
   },
 ];
+
+const galleryList = document.querySelector('ul.gallery');
+const galleryItems = images.map(({ url, alt }) => {
+  const galleryImg = document.createElement('img');
+  galleryImg.setAttribute('src', url);
+  galleryImg.setAttribute('alt', alt);
+
+  const galleryItem = document.createElement('li');
+  galleryItem.append(galleryImg);
+  return galleryItem;
+});
+galleryList.append(...galleryItems);
